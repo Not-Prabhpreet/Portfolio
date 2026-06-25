@@ -1,0 +1,101 @@
+.nav-btn {
+  position: fixed;
+  top: clamp(1rem, 3vh, 1.75rem);
+  right: clamp(1rem, 4vw, 2.5rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(244, 241, 234, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-btn.is-open {
+  background: #0a0a0a;
+  color: #f4f1ea;
+  border-color: #0a0a0a;
+}
+
+.nav-btn__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* full-screen menu overlay */
+.nav {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: #0a0a0a;
+  color: #f4f1ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 1.5vh, 1rem);
+  width: min(900px, 88vw);
+}
+
+.nav__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 8vw, 5.5rem);
+  line-height: 1.02;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav__link:hover {
+  opacity: 1;
+  transform: translateX(0.5rem);
+}
+
+.nav__link.is-current {
+  opacity: 1;
+}
+
+.nav__link.is-current .nav__text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ff5b35;
+}
+
+.nav__index {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__link {
+    transition: none;
+  }
+}

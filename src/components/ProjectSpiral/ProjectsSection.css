@@ -1,0 +1,306 @@
+.projects-section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* spiral canvas fills the section */
+.projects-section .spiral {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+/* ---- spiral / list toggle ---- */
+.view-switch {
+  position: absolute;
+  top: clamp(1rem, 3vh, 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f4f1ea;
+}
+
+.view-switch__btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.25s ease;
+}
+
+.view-switch__btn.is-active {
+  opacity: 1;
+}
+
+.view-switch__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  opacity: 0.55;
+}
+
+/* ---- centered title list ---- */
+.project-list {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20vh 1.5rem;
+  pointer-events: none;
+}
+
+.project-list.is-visible {
+  pointer-events: auto;
+}
+
+.project-list__item {
+  position: relative;
+  margin: 0;
+  padding: clamp(0.5rem, 1.4vh, 1.1rem) 0;
+  opacity: 0; /* GSAP drives this on enter/leave */
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+.project-list__btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 5.5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #f4f1ea;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+/* hover dimming — only on real hover-capable pointers */
+@media (hover: hover) and (pointer: fine) {
+  .project-list__btn:hover {
+    opacity: 1;
+    transition: none;
+  }
+  .project-list:has(.project-list__btn:hover) .project-list__btn:not(:hover) {
+    opacity: 0.4;
+  }
+}
+
+/* ---- cursor-following preview ---- */
+.cursor-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(330px, 42vw);
+  aspect-ratio: 16 / 9;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: center;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.cursor-preview.is-hidden {
+  opacity: 0;
+}
+
+.cursor-preview__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #161616;
+  animation: cursorFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cursorFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* hide the cursor preview where hover isn't available (touch) */
+@media not all and (hover: hover) {
+  .cursor-preview {
+    display: none;
+  }
+}
+
+/* ---- project detail overlay (expand-in-place) ---- */
+.project-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.project-detail__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  cursor: pointer;
+  background: rgba(8, 8, 8, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.project-detail__panel {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100%);
+  max-height: 88svh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 18px;
+  background: #111;
+  color: #f4f1ea;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.project-detail__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f1ea;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.project-detail__close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.project-detail__media {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a0a0a;
+  aspect-ratio: 1.7 / 1;
+  align-self: start;
+}
+
+.project-detail__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-detail__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-detail__year {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-detail__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.project-detail__desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  opacity: 0.82;
+}
+
+.project-detail__tech {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-detail__tech li {
+  font-size: 0.78rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.project-detail__link {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  color: #f4f1ea;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.project-detail__link.is-primary {
+  background: #f4f1ea;
+  color: #0a0a0a;
+  border-color: #f4f1ea;
+}
+
+.project-detail__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.project-detail__link.is-primary:hover {
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .project-detail__panel {
+    grid-template-columns: 1fr;
+  }
+}

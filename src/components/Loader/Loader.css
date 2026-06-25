@@ -1,0 +1,223 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #f1ede3;
+  color: #0a0a0a;
+  overflow: hidden;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---- texture layers ---- */
+.loader__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    120% 120% at 50% 40%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(120% 120% at 50% 40%, #000 55%, transparent 100%);
+}
+
+.loader__grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  animation: loaderGrain 0.5s steps(2) infinite;
+}
+
+@keyframes loaderGrain {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3%, 2%);
+  }
+  100% {
+    transform: translate(2%, -2%);
+  }
+}
+
+/* ---- top progress line ---- */
+.loader__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.loader__progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: #0a0a0a;
+}
+
+/* ---- content ---- */
+.loader__inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.loader__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.loader__name {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.loader__name-line {
+  display: block;
+}
+
+.loader__meta {
+  text-align: right;
+  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  letter-spacing: 0.18em;
+  line-height: 1.9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- build log ---- */
+.loader__log {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+  line-height: 2;
+}
+
+.loader__line {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.loader__line.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.loader__prompt,
+.loader__tick {
+  color: #07a86b;
+}
+
+.loader__tick {
+  margin-right: 0.15em;
+}
+
+.loader__dim {
+  opacity: 0.4;
+}
+
+.loader__cursor {
+  display: inline-block;
+  animation: loaderBlink 1s steps(1) infinite;
+}
+
+@keyframes loaderBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- giant counter (the hero) ---- */
+.loader__count {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 0.5rem;
+}
+
+.loader__count-label {
+  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: -0.15em;
+}
+
+.loader__count-num {
+  display: flex;
+  align-items: flex-start;
+  font-weight: 700;
+  font-size: clamp(5rem, 22vw, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__count-pct {
+  font-size: clamp(1rem, 3vw, 2.2rem);
+  font-weight: 500;
+  margin-top: 0.3em;
+  margin-left: 0.15em;
+  opacity: 0.5;
+}
+
+/* ---- bottom marquee ---- */
+.loader__marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.loader__marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: loaderMarquee 22s linear infinite;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+
+@keyframes loaderMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__line {
+    transition: none;
+  }
+  .loader__cursor,
+  .loader__grain,
+  .loader__marquee-track {
+    animation: none;
+  }
+}
